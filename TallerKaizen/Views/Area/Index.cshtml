@@ -1,0 +1,39 @@
+﻿@model IEnumerable<Area>
+
+@{
+    ViewData["Title"] = "Administrar area";
+}
+
+<div class="ordenes-buscar-contenedor-tabla border rounded shadow p-5 table-responsive">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<a asp-action="Crear" class="btn btn-primary">Crear nuevo</a>
+<table class="table ordenes-tabla">
+    <thead>
+        <tr>
+            <th>Nivel1</th>
+            <th>Nivel2</th>
+            <th>Nivel3</th>
+            <th>Estatus</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var area in Model)
+        {
+            <tr>
+                <td>@area.Nivel1</td>
+                <td>@area.Nivel2</td>
+                <td>@area.Nivel3</td>
+                <td>@area.Estatus</td>
+                <td>
+                    <a class="btn btn-primary" asp-action="Editar" asp-route-id="@area.Id">Editar</a>
+                    <a class="btn btn-danger" asp-action="Eliminar" asp-route-id="@area.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>
+</div>

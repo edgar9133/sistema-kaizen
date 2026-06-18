@@ -1,0 +1,68 @@
+﻿@model DepartamentoView
+
+@{
+    ViewData["Model"] = "Editar área";
+}
+
+
+<div class="row p-2 ordenes-crear-contenedor-tabla">
+    <div class="border rounded shadow p-5 formulario-usuario">
+        <form asp-action="Editar" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Departamento.Id" />
+
+            <div class="mb-2">
+                <label asp-for="Departamento.Nombre" class="mb-2"></label>
+                <input asp-for="Departamento.Nombre" class="form-control input-formulario-usuario" />
+                <span asp-validation-for="Departamento.Nombre" class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Departamento.SubNombre" class="mb-2"></label>
+                <input asp-for="Departamento.SubNombre" class="form-control input-formulario-usuario" />
+                <span asp-validation-for="Departamento.SubNombre" class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Departamento.Nomenclatura" class="mb-2"></label>
+                <input asp-for="Departamento.Nomenclatura" class="form-control input-formulario-usuario" />
+                <span asp-validation-for="Departamento.Nomenclatura" class="text-danger"></span>
+
+            </div>
+
+
+            <div class="mb-2">
+                <label asp-for="Departamento.Estatus" class="mb-2"></label>
+                <select asp-for="Departamento.Estatus" asp-items="Model.Estatus" class="form-select">
+                </select>
+                <span asp-validation-for="Departamento.Estatus" class="text-danger"></span>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Departamento.FechaAlta" class="mb-2"></label>
+                <input asp-for="Departamento.FechaAlta" class="form-control input-formulario-usuario" readonly />
+                <span asp-validation-for="Departamento.FechaAlta" class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Departamento.FechaBaja" class="mb-2"></label>
+                <input asp-for="Departamento.FechaBaja" class="form-control input-formulario-usuario" readonly />
+                <span asp-validation-for="Departamento.FechaBaja" class="text-danger"></span>
+
+            </div>
+
+            <div class="text-center mt-4">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <a class="btn btn-secondary mt-4 input-formulario-usuario" asp-action="Index">Cancelar</a>
+                <button type="submit" class="btn btn-primary mt-4 input-formulario-usuario">Actualizar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

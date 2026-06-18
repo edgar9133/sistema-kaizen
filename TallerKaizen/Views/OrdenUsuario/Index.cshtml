@@ -1,0 +1,102 @@
+﻿@model OrdenUsuarioIndexView
+@{
+    ViewData["Title"] = "Orden de trabajo";
+
+    string FormatearFecha(DateTime fecha)
+    {
+        return fecha.ToString("yyyy-MM-dd");
+    }
+    string FormatearFecha2(DateTime fecha)
+    {
+        return fecha.ToString("yyyy-MM-dd HH:MM");
+    }
+
+}
+
+
+<div class="ordenes-buscar-contenedor-tabla border rounded shadow p-5 table-responsive">
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="text-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="filtro-estatus">
+        <label>ESTATUS</label>
+        <select asp-for="Filtro.EstatusNivel" class="form-control">
+            <option value="">Seleccione</option>
+            <option value=1>REVISION</option>
+            <option value=2>ACEPTADA</option>
+            <option value=3>RECHAZADA</option>
+            <option value=4>EN ESPERA</option>
+            <option value=5>EN PROCESO</option>
+            <option value=6>PENDIENTE</option>
+            <option value=7>CERRADA</option>
+
+
+        </select>
+    </div>
+<table class="table ordenes-tabla">
+    <thead>
+        <tr>
+            <th>Orden</th>
+            <th>Titulo</th>
+            <th>Observaciones</th>
+            <th>Fecha de creación</th>
+            <th>Fecha requerida</th>
+            <th>Area</th>
+            <th>Estatus</th>
+            <th>Porcentaje</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="IdFiltro">
+        @foreach (var ordenUsuario in Model.Ordenes)
+        {
+            <tr>
+                <td>@ordenUsuario.Codigo</td>
+                <td>@ordenUsuario.Titulo</td>
+                <td>@ordenUsuario.Observaciones</td>
+                <td>@FormatearFecha2(ordenUsuario.FechaAlta)</td>
+                <td>@FormatearFecha(ordenUsuario.FechaRequerida)</td>
+                <td>@ordenUsuario.Nivel3S</td>    
+                <td>@ordenUsuario.Estatus</td>
+                <td>@ordenUsuario.Porcentaje?.ToString("0.0")%</td>
+                <td>
+                    <a class="btn btn-danger" asp-action="Eliminar" asp-route-idOrden="@ordenUsuario.IdOrden">Eliminar</a>
+                </td>
+                <td>
+                        <a class="btn btn-primary" asp-action="Editar" asp-route-idOrden="@ordenUsuario.IdOrden">Editar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/IndexUsuario.js" asp-append-version="true"></script>
+
+
+    <script>
+
+        const urlIndex = '@Url.Action("Index", "OrdenUsuario")';
+        console.log(urlIndex);
+        $(function () {
+            ActualizarOrdenes(urlIndex);
+
+        })
+
+    </script>
+
+
+}

@@ -1,0 +1,33 @@
+﻿@model Configuracion
+
+@{
+    ViewData["Model"] = "Crear área";
+}
+
+
+<div class="row p-2 ordenes-crear-contenedor-tabla">
+    <div class="border rounded shadow p-5 formulario-usuario">
+        <form asp-action="Editar" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-2">
+                <label asp-for="CC" class="mb-2"></label>
+                <input asp-for="CC" class="form-control input-formulario-usuario" />
+                <span asp-validation-for="CC" class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Puerto" class="mb-2"></label>
+                <input asp-for="Puerto" class="form-control input-formulario-usuario" />
+                <span asp-validation-for="Puerto" class="text-danger"></span>
+
+            </div>
+
+            <div class="text-center mt-4">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <a class="btn btn-secondary mt-4 input-formulario-usuario" asp-action="Index">Cancelar</a>
+                <button type="submit" class="btn btn-primary mt-4 input-formulario-usuario">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>

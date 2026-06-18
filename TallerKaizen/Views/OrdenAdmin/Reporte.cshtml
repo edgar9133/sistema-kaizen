@@ -1,0 +1,72 @@
+﻿@model ReporteViewModel
+
+@{
+    ViewData["Model"] = "Reporte";
+}
+
+@if (TempData["ExcelDescargado"] != null)
+{
+    <script>
+        alert("Se descargo correctamente");
+    </script>
+}
+
+<div class="ordenes-buscar-contenedor-tabla2 border rounded shadow p-5" >
+        <form asp-action="Reporte" method="post">
+
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <input asp-for="Fechas.FechaInicio" class="form-control input-formulario-usuario" type="date" />
+                </div>
+
+                <div class="col-md-4">
+                    <input asp-for="Fechas.FechaFin" class="form-control input-formulario-usuario" type="date" />
+                </div>
+
+                <div class="col-md-1">
+                    <button type="submit" class="btn btn-primary">Consultar</button>                
+                </div>
+                <div class="col-md-1">
+                    <button type="submit" formaction="/OrdenAdmin/ExportarExcel" class="btn btn-success">Descargar</button>
+                </div>
+            </div>
+        </form>
+
+
+@if (Model.Datos != null && Model.Datos.Any())
+{
+   <table class ="table ordenes-tabla">
+            <thead>
+                <tr>
+                    <th>IdOrden</th>
+                    <th>Titulo</th>
+                    <th>Departamento</th>
+                    <th>Area</th>
+                    <th>Fecha de Solicitud</th>
+                    <th>Estatus</th>
+                    <th>Usuario</th>
+                    <th>Responsable</th>
+                    <th>Horas Hombre</th>
+                    <th>Horas de Trabajo</th>
+                 </tr>
+            </thead>
+        @foreach (var item in Model.Datos)
+        {
+            <tr>
+                    <td>@item.Codigo</td>
+                    <td>@item.Titulo</td>
+                    <td>@item.Departamento</td>
+                    <td>@item.Area</td>
+                    <td>@item.FechaSolicitud</td>
+                    <td>@item.Estatus</td>
+                    <td>@item.Solicitante</td>
+                    <td>@item.Responsable</td>
+                    <td>@item.HorasHombre</td>
+                    <td>@item.HorasTrabajo</td>
+            </tr>
+        }
+    </table>
+}
+
+
+</div>

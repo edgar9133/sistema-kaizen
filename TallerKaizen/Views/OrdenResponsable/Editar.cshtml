@@ -1,0 +1,337 @@
+﻿@model OrdenResponsableView
+
+@{
+    ViewData["Model"] = "Revisar orden de trabajo";
+
+    string FormatearFecha(DateTime fecha)
+    {
+        return fecha.ToString("dd/MM/yyyy");
+    }
+    string FormatearFecha2(DateTime fecha)
+    {
+        if (fecha == DateTime.MinValue)
+            return "";
+
+        return fecha.ToString("dd/MM/yyyy HH:mm");
+    }
+}
+
+<div class="border rounded shadow p-4 formulario-usuario">
+
+    <div class="row p-2 ordenes-crear-contenedor-tabla">
+
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <label asp-for="ordenUsuarioViewPreview.Codigo" class="mb-1"></label>
+            <input asp-for="ordenUsuarioViewPreview.Codigo" class="form-control" readonly />
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <label asp-for="ordenUsuarioViewPreview.FechaAlta" class="mb-1"></label>
+            <input value="@Model.ordenUsuarioViewPreview.FechaAlta" class="form-control" readonly />
+        </div>
+
+
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <label asp-for="ordenUsuarioViewPreview.UserName" class="mb-1"></label>
+            <input asp-for="ordenUsuarioViewPreview.UserName" class="form-control" readonly />
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <label asp-for="ordenUsuarioViewPreview.Nivel3S" class="mb-1"></label>
+            <input asp-for="ordenUsuarioViewPreview.Nivel3S" class="form-control" readonly />
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <label asp-for="ordenUsuarioViewPreview.Motivo" class="mb-1"></label>
+            <input asp-for="ordenUsuarioViewPreview.Motivo" class="form-control" readonly />
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <label asp-for="ordenUsuarioViewPreview.TipoRequerimientoS" class="mb-1"></label>
+            <input asp-for="ordenUsuarioViewPreview.TipoRequerimientoS" class="form-control" readonly />
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <label asp-for="ordenUsuarioViewPreview.FechaRequerida" class="mb-1"></label>
+            <input value="@Model.ordenUsuarioViewPreview.FechaRequerida" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ordenUsuarioViewPreview.Descripcion" class="mb-1"></label>
+            <textarea asp-for="ordenUsuarioViewPreview.Descripcion" class="form-control input-formulario-usuario" rows="4" style="resize: none;" readonly></textarea>
+        </div>
+
+        <div class="row p-2 ordenes-crear-contenedor-tabla justify-content-start">
+            <div class="col-12 col-md-6 col-lg-4">
+                <p>Archivos cargados</p>
+                <ul id="listaArchivos" class="list-group mb-3"></ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+<form asp-action="Editar" method="post">
+    <div class="border rounded shadow p-4 formulario-usuario">
+        <div class="row p-2 ordenes-crear-contenedor-tabla">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ordenResponsable.IdOrden" />
+            <input type="hidden" asp-for="ordenUsuarioViewPreview.IdUsuario" class="form-control" readonly />
+            <input type="hidden" asp-for="ordenUsuarioViewPreview.Codigo" class="form-control" readonly />
+
+            <div class="col-12 col-md-4 col-lg-2 mb-1">
+                <label asp-for="ordenResponsable.Seguridad" class="mb-2"></label>
+                <select asp-for="ordenResponsable.Seguridad" class="form-control input-formulario-usuario">
+                    <option value="">Seleccionar</option>
+                    <option value="true">Sí</option>
+                    <option value="false">No</option>
+                </select>
+                <span asp-validation-for="ordenResponsable.Seguridad" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-2 mb-1">
+                <label asp-for="ordenResponsable.Calidad" class="mb-2"></label>
+                <select asp-for="ordenResponsable.Calidad" class="form-control input-formulario-usuario">
+                    <option value="">Seleccione</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+                <span asp-validation-for="ordenResponsable.Calidad" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-2 mb-1">
+                <label asp-for="ordenResponsable.Entrega" class="mb-2"></label>
+                <select asp-for="ordenResponsable.Entrega" class="form-control input-formulario-usuario">
+                    <option value="">Seleccione</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+                <span asp-validation-for="ordenResponsable.Entrega" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-2 mb-1">
+                <label asp-for="ordenResponsable.Costo" class="mb-2"></label>
+                <select asp-for="ordenResponsable.Costo" class="form-control input-formulario-usuario">
+                    <option value="">Seleccione</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+                <span asp-validation-for="ordenResponsable.Costo" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-2 mb-1">
+                <label asp-for="ordenResponsable.Prioridad" class="mb-2"></label>
+                <input asp-for="ordenResponsable.Prioridad" class="form-control input-formulario-usuario" type="text" id="Prioridad" readonly />
+                <span asp-validation-for="ordenResponsable.Prioridad" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-2 mb-1">
+                <label asp-for="ordenResponsable.EntregaMaterial" class="mb-2"></label>
+                <select asp-for="ordenResponsable.EntregaMaterial" class="form-control input-formulario-usuario">
+                    <option value="">Seleccionar</option>
+                    <option value="true">Sí</option>
+                    <option value="false">No</option>
+                </select>
+                <span asp-validation-for="ordenResponsable.EntregaMaterial" class="text-danger"></span>
+            </div>
+
+            <div class="row p-2 ordenes-crear-contenedor-tabla align-items-start">
+                <div class="col-12 col-md-6 col-lg-3 mb-3">
+                    <label asp-for="ordenResponsable.CostoFabricacion" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="ordenResponsable.CostoFabricacion" id="costoFabricacion" class="form-control" type="number" step="any" placeholder="0.00" />
+                        <button type="button" class="btn btn-outline-primary" onclick="aplicarPorcentaje(30)" title="Agregar 30%">+30%</button>
+                        <button type="button" class="btn btn-outline-primary" onclick="aplicarPersonalizado()" >Otro %</button>
+                    </div>                   
+                   
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3 mb-1">
+                    <label asp-for="ordenResponsable.CostoProveedor" class="mb-2"></label>
+                    <input asp-for="ordenResponsable.CostoProveedor" id="costoProveedor" class="form-control input-formulario-usuario" type="text" readonly />
+                    <span asp-validation-for="ordenResponsable.CostoProveedor" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3 mb-1">
+                    <label asp-for="ordenResponsable.Diferencia" class="mb-2"></label>
+                    <input asp-for="ordenResponsable.Diferencia" id="diferencia" class="form-control input-formulario-usuario" type="text" readonly />
+                    <span asp-validation-for="ordenResponsable.Diferencia" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3 mb-1">
+                    <label asp-for="ordenResponsable.HorasHombre" class="mb-2"></label>
+                    <input asp-for="ordenResponsable.HorasHombre" class="form-control input-formulario-usuario" type="text" inputmode="decimal" placeholder="0.00" data-val-number="Ingrese un valor válido" />
+                    <span asp-validation-for="ordenResponsable.HorasHombre" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row p-2 ordenes-crear-contenedor-tabla align-items-start justify-content-start">
+                <div class="col-12 col-md-10 col-lg-8 mb-1">
+                    <label asp-for="ordenResponsable.Observaciones" class="mb-2"></label>
+                    <textarea asp-for="ordenResponsable.Observaciones" class="form-control input-formulario-usuario" rows="4" style="resize: none;"></textarea>
+                    <span asp-validation-for="ordenResponsable.Observaciones" class="text-danger"></span>
+                </div>
+
+             </div>
+
+            <div class="mt-3 text-end">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <a class="btn btn-secondary" asp-controller="OrdenAdmin" asp-action="Index">Cancelar</a>
+
+                @if (new[] { 1, 2, 4, 6 }.Contains(Model.ordenUsuarioViewPreview.EstatusNivel ?? 0))
+                {
+                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmModal">
+                        Rechazar
+                    </button>
+                }
+
+
+                <div class="modal fade" id="confirmModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Confirmar rechazo</h5>
+                            </div>
+                            <div class="modal-body">
+                                ¿Seguro que deseas rechazar esta orden?
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="submit" formaction="/OrdenResponsable/Rechazar" class="btn btn-danger">
+                                    Confirmar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @if (Model.ordenUsuarioViewPreview.EstatusNivel == 1)
+                {
+                    <button type="submit" class="btn btn-success">Aceptar</button>
+
+                }
+            </div>
+
+        </div>
+    </div>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<script>
+    let archivos = [];
+
+    @foreach (var item in Model.ordenUsuarioViewPreview.Imagenes)
+    {
+        <text>
+            archivos.push({
+                nombre: "@item.Nombre",
+                tipo: "@item.Tipo",
+                datos: "@Html.Raw(Convert.ToBase64String(item.Datos))"
+            });
+        </text>
+    }
+
+        const inputArchivo = document.getElementById('inputArchivo');
+    const lista = document.getElementById('listaArchivos');
+
+    function actualizarLista() {
+        lista.innerHTML = '';
+
+        archivos.forEach((a, index) => {
+            const li = document.createElement('li');
+            li.classList.add('list-group-item', 'd-flex', 'justify-content-between', 'align-items-center');
+            li.innerHTML = `
+                                    <div>
+                                        <span>${a.nombre}</span>
+                                        <input type="hidden" name="Imagenes[${index}].Nombre" value="${a.nombre}" />
+                                        <input type="hidden" name="Imagenes[${index}].Tipo" value="${a.tipo}" />
+                                         <input type="hidden" name="Imagenes[${index}].Datos" value="${a.datos}" />
+                                    </div>
+                                    <div>
+                                        <button type="button" class="btn btn-sm btn-outline-primary me-1" onclick="verArchivo(${index})">Ver</button>
+                                    </div>
+                                `;
+            lista.appendChild(li);
+        });
+    }
+
+    actualizarLista();
+
+    function verArchivo(index) {
+        const archivo = archivos[index];
+        if (!archivo || !archivo.datos) {
+            alert("No hay datos para mostrar.");
+            return;
+        }
+
+        try {
+            const byteCharacters = atob(archivo.datos);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const blob = new Blob([new Uint8Array(byteNumbers)], { type: archivo.tipo });
+
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank');
+        } catch (e) {
+            console.error("Error al mostrar el archivo:", e);
+            alert("No se pudo abrir el archivo.");
+        }
+    }
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const calidad = document.querySelector('[name="ordenResponsable.Calidad"]');
+        const entrega = document.querySelector('[name="ordenResponsable.Entrega"]');
+        const costo = document.querySelector('[name="ordenResponsable.Costo"]');
+        const prioridad = document.getElementById('Prioridad');
+
+        function actualizarPrioridad() {
+            const val1 = parseInt(calidad.value) || 0;
+            const val2 = parseInt(entrega.value) || 0;
+            const val3 = parseInt(costo.value) || 0;
+            prioridad.value = val1 + val2 + val3 || "";
+        }
+
+        [calidad, entrega, costo].forEach(sel => {
+            sel.addEventListener('change', actualizarPrioridad);
+        });
+    });
+
+
+    function aplicarPorcentaje(porcentaje) {
+
+        
+        if (porcentaje <= 0) {
+            alert("El porcentaje debe ser un número válido.");
+            return;
+        }
+
+        const costoFabricacion = parseFloat(document.getElementById('costoFabricacion').value) || 0;
+        const costoProveedor = costoFabricacion * (1 + porcentaje / 100);
+        document.getElementById('costoProveedor').value = costoProveedor.toFixed(2);
+        document.getElementById('diferencia').value = (costoProveedor - costoFabricacion).toFixed(2);
+    }
+
+    function aplicarPersonalizado() {
+        const porcentaje = parseFloat(prompt("Ingrese el porcentaje a aplicar:")) || 0;
+        aplicarPorcentaje(porcentaje);
+    }
+
+    document.getElementById('costoFabricacion').addEventListener('input', () => {
+        const costoFabricacion = parseFloat(document.getElementById('costoFabricacion').value) || 0;
+        const costoProveedor = parseFloat(document.getElementById('costoProveedor').value) || 0;
+        document.getElementById('diferencia').value = (costoProveedor - costoFabricacion).toFixed(2);
+        document.getElementById('costoProveedor').value = 0;
+    });
+
+</script>

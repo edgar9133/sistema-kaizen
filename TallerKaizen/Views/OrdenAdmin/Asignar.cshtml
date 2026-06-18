@@ -1,0 +1,43 @@
+﻿@model OrdenAsignarView
+@{
+    ViewData["Title"] = "Asignar orden";
+
+}
+
+
+<div class="ordenes-buscar-contenedor-tabla border rounded shadow p-5 table-responsive">
+    <div class="w-100 fs-3">
+        <span class="fs-6">Orden: @Model.Codigo</span>
+    </div>
+    
+    <table class="table ordenes-tabla">
+        <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Horas de trabajo</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="IdFiltro">
+            @foreach (var usuario in Model.UsuariosTaller)
+            {
+                <tr>
+                    <td>@usuario.UserName</td>
+                    <td>@usuario.HorasHombre</td>
+                    <td>
+                        <form method="post" asp-action="@(usuario.OrdenAsignada ? "Liberar" : "AsignarResponsable")"
+                              asp-controller="OrdenAdmin">
+
+                            <input type="hidden" name="IdOrden" value="@Model.IdOrden" />
+                            <input type="hidden" name="idUsuario" value="@usuario.Id" />
+
+                            <button type="submit" class="btn @(usuario.OrdenAsignada ? "btn-primary" : "btn-success")">
+                                @(usuario.OrdenAsignada ? "Liberar" : "Asignar")
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,103 @@
+﻿@model OrdenAdminIndexView
+    @{
+        ViewData["Title"] = "Orden de trabajo";
+
+        string FormatearFecha(DateTime fecha)
+        {
+        if (fecha == DateTime.MinValue)
+            return "";
+            return fecha.ToString("yyyy-MM-dd");
+        }
+        string FormatearFecha2(DateTime fecha)
+        {
+            return fecha.ToString("yyyy-MM-dd HH:mm");
+        }
+    }
+
+
+<div class="ordenes-buscar-contenedor-tabla border rounded shadow p-5 table-responsive">
+    <div class="filtro-estatus w-100">
+        <label>ESTATUS</label>
+        <select asp-for="Filtro.EstatusNivel" class="form-control">
+            <option value="">Seleccione</option>
+            <option value=1>REVISION</option>
+            <option value=2>ACEPTADA</option>
+            <option value=3>RECHAZADA</option>
+            <option value=4>EN ESPERA</option>
+            <option value=5>EN PROCESO</option>
+            <option value=6>PENDIENTE</option>
+            <option value=7>CERRADA</option>
+
+
+        </select>
+    </div>
+    <table class="table ordenes-tabla ">
+        <thead>
+            <tr>
+                <th>Orden</th>
+                <th>Titulo</th>
+                <th>Fecha de alta</th>
+                <th>Area</th>
+                <th>Usuario</th>
+                <th>Horas hombre</th>
+                <th>Horas trabajadas</th>
+                <th>Responsable</th>
+                <th>Fecha estimada</th>
+                <th>Estatus</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="IdFiltro">
+            @foreach (var ordenAdmin in Model.Ordenes)
+            {
+                <tr>
+                    <td>@ordenAdmin.Codigo</td>
+                    <td>@ordenAdmin.Titulo</td>
+                    <td>@FormatearFecha2(ordenAdmin.FechaAlta)</td>
+                    <td>@ordenAdmin.Nivel3</td>
+                    <td>@ordenAdmin.Usuario</td>
+                    <td>@ordenAdmin.HorasHombre</td>
+                    <td>@ordenAdmin.HorasTrabajadas</td>
+                    <td>@ordenAdmin.Responsable</td>
+                    <td>@FormatearFecha(ordenAdmin.FechaEstimaEntrega)</td>
+                    <td>@ordenAdmin.Estatus</td>
+
+                    <td>
+                        <a class="btn btn-primary" asp-action="Editar" asp-controller="OrdenResponsable" asp-route-idOrden="@ordenAdmin.IdOrden" asp-route-idusuario="@ordenAdmin.IdUsuario">Revisar</a>
+                    </td>
+                    @{
+                        int[] valido = new[] { 2, 4, 5, 6 };
+                    }
+                    @if (valido.Contains(ordenAdmin.EstatusNivel ?? 0))
+                    {
+                        <td>
+                            <a class="btn btn-success" asp-action="Asignar" asp-controller="OrdenAdmin" asp-route-idOrden="@ordenAdmin.IdOrden" asp-route-codigo="@ordenAdmin.Codigo">Asignar</a>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/IndexAdmin.js" asp-append-version="true"></script>
+
+
+    <script>
+
+        const urlIndex = '@Url.Action("Index", "OrdenAdmin")';
+
+        $(function () {
+            ActualizarOrdenes(urlIndex);
+
+        })
+
+    </script>
+
+
+}

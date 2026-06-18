@@ -1,0 +1,72 @@
+﻿@model IEnumerable<ResumenView2>
+
+
+@{
+    ViewData["Model"] = "Grafico";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+<div class="container mt-3 mb-5">
+    <form method="get" class="d-flex align-items-end gap-3">
+        <label>Inicial</label>
+        <input type="date" name="fechai" value="@ViewBag.Fechai" class="form-control input-formulario-usuario" style="width:160px;" />
+
+        <label>Final</label>
+        <input type="date" name="fechaf" value="@ViewBag.Fechaf" class="form-control input-formulario-usuario" style="width:160px;" />
+
+        <button type="submit" class="btn btn-primary  px-3 py-1">Actualizar</button>
+    </form>
+</div>
+
+<div style="width:95%; height:500px;">
+    <canvas id="graficaHoras"></canvas>
+</div>
+
+<script>
+    const datos = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model));
+
+    const labels = datos.map(x => x.UserName);
+    const horast = datos.map(x => x.HorasTrabajadas);
+    const cantidad = datos.map(x => x.CantidadOrdenes);
+
+    const ctx = document.getElementById('graficaHoras');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Horas Trabajadas',
+                    data: horast
+                }
+            ]
+        },
+        plugins: [ChartDataLabels],
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+
+                y: { beginAtZero: true, grace: '20%' }
+            },
+            layout: {
+                padding: {
+                    top: 30
+                }
+            },
+            plugins: {
+                datalabels: {
+                    anchor: 'end',
+                    align: 'top',
+                    formatter: (value, context) => {
+                        return `${value}h\n${cantidad[context.dataIndex]} ordenes`;
+                    }
+                }
+            }
+        }
+    });
+
+</script>

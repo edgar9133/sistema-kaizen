@@ -1,0 +1,99 @@
+﻿@model PlaneacionView
+
+
+<div class="ordenes-buscar-contenedor-tabla border rounded shadow p-5 table-responsive">
+@if (Model.Empleados.Any())
+{
+<form asp-action="Guardar" method="post">
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <label>Año</label>
+            <select asp-for="SelectedYear" class="form-control" asp-items="ViewBag.Years"></select>
+        </div>
+        <div class="col-md-4">
+            <label>Mes</label>
+            <select asp-for="SelectedMonth" class="form-control" asp-items="ViewBag.Months"></select>
+        </div>
+        <div class="col-md-4">
+            <label>Semana</label>
+            <select asp-for="SelectedWeek" class="form-control" asp-items="ViewBag.Weeks"></select>
+        </div>
+    </div>
+
+
+
+    <table class="table ordenes-tabla">
+        <thead>
+            <tr>
+
+                <th>Usuario</th>
+
+                <th id="lun">lun-@Model.Empleados[0].HorasDias[0].Fecha.Day</th>
+                <th id="mar">mar-@Model.Empleados[0].HorasDias[1].Fecha.Day</th>
+                <th id="mie">mie-@Model.Empleados[0].HorasDias[2].Fecha.Day</th>
+                <th id="jue">jue-@Model.Empleados[0].HorasDias[3].Fecha.Day</th>
+                <th id="vie">vie-@Model.Empleados[0].HorasDias[4].Fecha.Day</th>
+                <th id="sab">sab-@Model.Empleados[0].HorasDias[5].Fecha.Day</th>
+                <th id="dom">dom-@Model.Empleados[0].HorasDias[6].Fecha.Day</th>
+                    
+            </tr>
+        </thead>
+        <tbody id="tab">
+            @for (int i = 0; i < Model.Empleados.Count; i++)
+            {
+                <tr>
+                    
+                        <input type="hidden" asp-for="Empleados[i].IdUser" />
+                    
+                    <td>
+                        @Model.Empleados[i].UserName
+                        <input type="hidden" asp-for="Empleados[i].UserName" />
+                    </td>
+                    @for (int d = 0; d < 7; d++)
+                    {
+                        <td>
+                            <input type="hidden" asp-for="Empleados[i].HorasDias[d].Fecha" />
+
+                            <input type="number" asp-for="Empleados[i].HorasDias[d].Horas" class="form-control" />
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+        </form>
+    }
+    else
+    {
+        <div>No se encontraron usuarios</div>
+        
+    }
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/IndexPlan.js" asp-append-version="true"></script>
+    <script>
+
+        const urlIndex = '@Url.Action("Planeacion")';
+
+        $(function () {
+            ActualizarPlan(urlIndex);
+
+        })
+
+        const urlIndex2 = '@Url.Action("ObtenerSemanas")';
+
+        $(function () {
+            ObtenerSemanas(urlIndex2);
+
+        })
+
+    </script>
+
+
+}

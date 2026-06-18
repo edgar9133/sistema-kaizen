@@ -1,0 +1,111 @@
+﻿@model UsuarioView
+
+@{
+    ViewData["Model"] = "Editar área";
+}
+
+
+<div class="row p-2 ordenes-crear-contenedor-tabla">
+    <div class="border rounded shadow p-5 formulario-usuario">
+        <form asp-action="Editar" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Usuario.Id" />
+
+            <div class="mb-2">
+                <label asp-for="Usuario.UserName" class="mb-2"></label>
+                <input asp-for="Usuario.UserName" class="form-control input-formulario-usuario" />
+                <span asp-validation-for="Usuario.UserName" class="text-danger"></span>
+
+            </div>
+
+
+            <div class="mb-2">
+                <label asp-for="Usuario.Correo" class="mb-2"></label>
+                <input asp-for="Usuario.Correo" class="form-control input-formulario-usuario" />
+                <span asp-validation-for="Usuario.Correo" class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-2 d-flex align-items-end gap-2">
+                <div class="flex-grow-1">
+                    <label class="mb-2">Departamento</label>
+                    <select id="selectDepto" asp-items="Model.Departamentos"
+                            class="form-select input-formulario-usuario">
+                    </select>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="agregarFila()">Agregar</button>
+            </div>
+
+
+            <span id="mensajeError" class="text-danger"></span>
+
+            <div>
+                <table id="miTabla" class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Departamento</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.DepartamentosGuardados)
+                        {
+                            <tr>
+                                <td>
+                                    @item.SubNombre
+                                    <input type="hidden" name="Usuario.Departamentos" value="@item.Id" />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <button type="button" class="btn btn-danger" onclick="borrarFila(this)">Borrar</button>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Usuario.IdRol" class="mb-2"></label>
+                <select asp-for="Usuario.IdRol" asp-items="Model.Roles" class="form-select">
+                </select>
+                <span asp-validation-for="Usuario.IdRol" class="text-danger"></span>
+            </div>
+
+
+            <div class="text-center mt-4">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <a class="btn btn-secondary mt-4 input-formulario-usuario" asp-action="Index">Cancelar</a>
+                <button type="submit" class="btn btn-primary mt-4 input-formulario-usuario">Actualizar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<script>
+    function agregarFila() {
+        const select = document.getElementById("selectDepto");
+        const id = select.value;
+        const texto = select.options[select.selectedIndex].text;
+
+        if (!id) return;
+
+        if (document.querySelector(`input[value='${id}']`)) return;
+
+        const tbody = document.querySelector("#miTabla tbody");
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+
+                        <td>${texto}
+                        <input type="hidden" name="Usuario.Departamentos" value="${id}" />
+                    </td>
+                `;
+        tbody.appendChild(tr);
+    }
+    function borrarFila(btn) {
+        const tabla = document.getElementById("miTabla").getElementsByTagName("tbody")[0];
+        tabla.innerHTML = "";
+    }
+
+</script>

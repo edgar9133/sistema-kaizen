@@ -1,0 +1,46 @@
+﻿@model AreaView
+
+@{
+    ViewData["Model"] = "Crear área";
+}
+
+
+<div class="row p-2 ordenes-crear-contenedor-tabla">
+    <div class="border rounded shadow p-5 formulario-usuario">
+        <form asp-action="Crear" enctype="multipart/form-data">
+
+            <div class="mb-2">
+                <label asp-for="Area.Nivel1" class="mb-2"></label>
+                <input asp-for="Area.Nivel1" class="form-control input-formulario-usuario" />
+                <span asp-validation-for="Area.Nivel1" class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Area.Nivel2" class="mb-2"></label>
+                <input asp-for="Area.Nivel2" class="form-control input-formulario-usuario" />
+                <span asp-validation-for="Area.Nivel2" class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Area.Nivel3" class="mb-2"></label>
+                <input asp-for="Area.Nivel3" class="form-control input-formulario-usuario" />
+                <span asp-validation-for="Area.Nivel3" class="text-danger"></span>
+
+            </div>
+
+
+            <div class="text-center mt-4">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <a class="btn btn-secondary mt-4 input-formulario-usuario" asp-action="Index">Cancelar</a>
+                <button type="submit" class="btn btn-primary mt-4 input-formulario-usuario">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

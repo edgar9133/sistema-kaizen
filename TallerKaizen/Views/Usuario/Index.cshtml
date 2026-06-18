@@ -1,0 +1,41 @@
+﻿@model IEnumerable<UsuarioIndex>
+
+@{
+    ViewData["Title"] = "Administrar usuarios";
+}
+
+<div class="ordenes-buscar-contenedor-tabla border rounded shadow p-5 table-responsive">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <a asp-action="Crear" class="btn btn-primary mt-2">Crear nuevo</a>
+    <table class="table ordenes-tabla">
+        <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Rol</th>
+                <th>Departamento</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var usuario in Model)
+            {
+                <tr>
+
+                    <td>
+                        @usuario.UserName
+
+                    </td>
+                    <td>@usuario.Rol</td>
+                    <td>@usuario.Departamentos</td>
+
+                    <td>
+                        <a class="btn btn-primary" asp-action="Editar" asp-route-idUsuario="@usuario.Id">Editar</a>
+                        <a class="btn btn-danger" asp-action="Eliminar" asp-route-idUsuario="@usuario.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>

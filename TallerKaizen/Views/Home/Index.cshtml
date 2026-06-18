@@ -1,0 +1,56 @@
+﻿@model LoginView
+@{
+    Layout = null;
+    ViewData["Title"] = "Home";
+}
+
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/TallerKaizen.styles.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/custom.css" asp-append-version="true" />
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/login.css" />
+</head>
+<body class="login-body">
+    <div class="row p-2 login-contenedor">
+        <div class="border shadow p-5 formulario-login">
+
+            <form asp-action="Login" asp-controller="Usuario">
+
+                <div class="text-center mb-5">
+                    <h3 class="text-muted">Sistema de Administración Kaizen</h3>
+                </div>
+                <div class="mb-5">
+                    <label asp-for="UserName" class="mb-2 input-formulario-usuario fs-6"></label>
+                    <input asp-for="UserName" class="form-control input-formulario-usuario fs-6" value="@(Model?.UserName ?? "")" />
+
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Password" class="mb-2 input-formulario-usuario fs-6"></label>
+                    <input asp-for="Password" class="form-control input-formulario-usuario fs-6" value="@(Model?.Password ?? "")" />
+                </div>
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary mt-4 input-formulario-usuario fs-6">Iniciar sesion</button>
+                </div>
+                @if (ViewBag.ErrorLogin != null)
+                {
+                    <div class="text-danger text-center mt-3 error-login">
+                        @ViewBag.ErrorLogin
+                    </div>
+                }
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,321 @@
+﻿@model OrdenUsuarioView
+
+@{
+    ViewData["Model"] = "Crear orden de trabajo";
+}
+
+
+<div class="row p-2 ordenes-crear-contenedor-tabla">
+    <div class="border rounded shadow p-5 formulario-usuario col-12 col-md-6">
+        <form asp-action="Editar" enctype="multipart/form-data">
+            <input type="hidden" asp-for="IdOrden" />
+           
+            <div class="mb-3 text-center titulo-orden-usuario">
+                Orden de trabajo  @Model.Codigo
+            </div>        
+            <div class="mb-2">
+                <label asp-for="IdDepartamento" class="mb-2"></label>
+                <select asp-for="IdDepartamento" asp-items="Model.Departamentos" class="form-select">
+                </select>
+                <span asp-validation-for="IdDepartamento" class="text-danger"></span>
+            </div>
+            <div class="mb-2">
+                <label asp-for="IdAreaTaller" class="mb-2"></label>
+                <select asp-for="IdAreaTaller" asp-items="Model.AreasTaller" class="form-select">
+                </select>
+                <span asp-validation-for="IdAreaTaller" class="text-danger"></span>
+            </div>
+            <div class="mb-2">
+                <label asp-for="IdNivel1" class="mb-2"></label>
+                <select asp-for="IdNivel1" asp-items="Model.Nivel1" class="form-select">
+                </select>
+                <span asp-validation-for="IdNivel1" class="text-danger"></span>
+            </div>
+            <div class="mb-2">
+                <label asp-for="IdNivel2" class="mb-2"></label>
+                <select asp-for="IdNivel2" asp-items="Model.Nivel2" class="form-select input-formulario-usuario">
+                </select>
+                <span asp-validation-for="IdNivel2" class="text-danger"></span>
+            </div>
+
+            <div class="mb-2 d-flex align-items-end gap-2">
+                <div class="flex-grow-1">
+                    <label asp-for="IdNivel3" class="mb-2"></label>
+                    <select asp-for="IdNivel3" asp-items="Model.Nivel3" class="form-select input-formulario-usuario">
+                    </select>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="agregarFila(this)">Agregar</button>
+
+            </div>
+            <span id="mensajeError" class="text-danger"></span>
+            <div>
+                <table id="miTabla" class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Areas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var area in Model.AreasGuardadas)  
+                        {
+                            <tr>
+                                <td class="d-flex justify-content-between align-items-center">
+                                    <span>
+                                        @area.Nivel3
+                                        <input type="hidden" name="Areas" value="@area.Id" />
+                                    </span>
+
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="borrarFila(this)">
+                                        Borrar
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <span asp-validation-for="Areas" class="text-danger"></span>
+
+                </table>
+                <button type="button" class="btn btn-danger" onclick="borrarFila(this)">Borrar</button>
+            </div>
+
+            <div class="mt-4">
+                <label asp-for="Motivo" class="mb-2"></label>
+                <input asp-for="Motivo" class="form-control input-formulario-usuario" type="text" />
+                <span asp-validation-for="Motivo" class="text-danger"></span>
+
+            </div>
+            <div class="mb-2">
+                <label asp-for="Titulo" class="mb-2"></label>
+                <input asp-for="Titulo" class="form-control input-formulario-usuario" />
+                <span asp-validation-for="Titulo" class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="IdTipoRequerimiento" class="mb-2"></label>
+                <select asp-for="IdTipoRequerimiento" asp-items="Model.TipoRequerimiento" class="form-select input-formulario-usuario">
+                    <option value="">Seleccionar</option>
+                </select>
+                <span asp-validation-for="IdTipoRequerimiento" class="text-danger"></span>
+
+            </div>
+            <div class="mb-2">
+                <label asp-for="FechaRequerida" class="mb-2"></label>
+                <input asp-for="FechaRequerida" class="form-control input-formulario-usuario w-50" type="date" />
+                <span asp-validation-for="FechaRequerida" class="text-danger"></span>
+
+            </div>
+            <div class="mb-2">
+                <label asp-for="Descripcion" class="mb-2"></label>
+                <textarea asp-for="Descripcion" class="form-control input-formulario-usuario" rows="4" style="resize: none;"></textarea>
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+
+
+
+            <div class="mb-3">
+                <label for="inputArchivo" class="form-label">Cargar archivo</label>
+                <input id="inputArchivo" type="file" class="form-control" accept="image/*,application/pdf" onchange="validarPeso(this)" />
+            </div>
+
+            <h5>Archivos cargados</h5>
+            <ul id="listaArchivos" class="list-group mb-3"></ul>
+
+
+            <div class="modal fade" id="imagenModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Imagen</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body text-center">
+                            <img id="imagenModalContent" style="max-width:100%; max-height:70vh;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="text-center mt-4">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <a class="btn btn-secondary mt-4 input-formulario-usuario" asp-action="Index">Cancelar</a>
+                <button type="submit" class="btn btn-primary mt-4 input-formulario-usuario">Actualizar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/FormularioOrdenUsuario.js" asp-append-version="true"></script>
+    <script src="~/js/IndexAdmin.js" asp-append-version="true"></script>
+
+
+    <script>
+
+        const urlObtenerNivel2 = '@Url.Action("ObtenerNivel2")';
+
+        $(function () {
+            iniciarNivel2(urlObtenerNivel2);
+
+        })
+
+        const urlObtenerNivel3 = '@Url.Action("ObtenerNivel3")';
+
+        $(function () {
+            iniciarNivel3(urlObtenerNivel3);
+
+        })
+
+        function validarPeso(input) {
+            const file = input.files[0];
+
+            if (file && file.size > 4 * 1024 * 1024) {
+                alert("El archivo no puede ser mayor a 4MB");
+                input.value = "";
+            }
+        }
+
+        function agregarFila() {
+            const select = document.getElementById("IdNivel3");
+            const id = select.value;
+            const nombre = select.options[select.selectedIndex].text;
+            mensajeError.innerText = "";
+
+            if (!id) {
+                mensajeError.innerText = "*Selecciona area";
+                return;
+            }
+
+            const tabla = document.getElementById("miTabla").getElementsByTagName("tbody")[0];
+            const index = tabla.rows.length;
+
+
+            const fila = tabla.insertRow();
+            fila.innerHTML = `
+                            <td class="d-flex justify-content-between align-items-center">
+                            <span>${nombre}</span>
+                            <input type="hidden" name="Areas" value="${id}" />
+                            <button type="button" class="btn btn-danger btn-sm" onclick="borrarFila(this)">
+                                Borrar
+                            </button>
+                        </td>
+                    `;
+
+            select.value = "";
+
+        }
+
+        function borrarFila(btn) {
+            btn.closest("tr").remove();
+        }
+
+
+        let archivos = [];
+
+        @foreach (var item in Model.Imagenes)
+        {
+            <text>
+                archivos.push({
+                    nombre: "@item.Nombre",
+                    tipo: "@item.Tipo",
+                    datos: "@Html.Raw(Convert.ToBase64String(item.Datos))"
+                });
+            </text>
+        }
+
+        const inputArchivo = document.getElementById('inputArchivo');
+        const lista = document.getElementById('listaArchivos');
+
+        actualizarLista();
+
+        inputArchivo.addEventListener('change', () => {
+            const archivo = inputArchivo.files[0];
+            if (!archivo) return;
+
+            if (archivos.length >= 3) {
+                alert('Solo puedes cargar hasta 3 archivos.');
+                inputArchivo.value = '';
+                return;
+            }
+
+            const tipoPermitido = ['application/pdf', 'image/png', 'image/jpeg', 'image/gif', 'image/webp'];
+            if (!tipoPermitido.includes(archivo.type)) {
+                alert('Solo se permiten imágenes o archivos PDF.');
+                inputArchivo.value = '';
+                return;
+            }
+
+
+            const lector = new FileReader();
+            lector.onload = e => {
+                const base64 = e.target.result.split(',')[1];
+
+                archivos.push({
+                    nombre: archivo.name,
+                    tipo: archivo.type,
+                    datos: base64
+                });
+
+                actualizarLista();
+            };
+            lector.readAsDataURL(archivo);
+            inputArchivo.value = '';
+        });
+
+        function actualizarLista() {
+            lista.innerHTML = '';
+
+            archivos.forEach((a, index) => {
+                const li = document.createElement('li');
+                li.classList.add('list-group-item', 'd-flex', 'justify-content-between', 'align-items-center');
+                li.innerHTML = `
+                            <div>
+                                <span>${a.nombre}</span>
+                                <input type="hidden" name="Imagenes[${index}].Nombre" value="${a.nombre}" />
+                                <input type="hidden" name="Imagenes[${index}].Tipo" value="${a.tipo}" />
+                                 <input type="hidden" name="Imagenes[${index}].Datos" value="${a.datos}" />
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-sm btn-outline-primary me-1" onclick="verArchivo(${index})">Ver</button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminar(${index})">Eliminar</button>
+                            </div>
+                        `;
+                lista.appendChild(li);
+            });
+        }
+
+        window.eliminar = (index) => {
+            archivos.splice(index, 1);
+            actualizarLista();
+        };
+
+        function verArchivo(index) {
+            const archivo = archivos[index];
+            if (!archivo || !archivo.datos) {
+                alert("No hay datos para mostrar.");
+                return;
+            }
+
+            try {
+                const byteCharacters = atob(archivo.datos);
+                const byteNumbers = new Array(byteCharacters.length);
+                for (let i = 0; i < byteCharacters.length; i++) {
+                    byteNumbers[i] = byteCharacters.charCodeAt(i);
+                }
+                const blob = new Blob([new Uint8Array(byteNumbers)], { type: archivo.tipo });
+
+                const url = URL.createObjectURL(blob);
+                window.open(url, '_blank');
+            } catch (e) {
+                console.error("Error al mostrar el archivo:", e);
+                alert("No se pudo abrir el archivo.");
+            }
+        }
+
+     
+
+
+    </script>
+}

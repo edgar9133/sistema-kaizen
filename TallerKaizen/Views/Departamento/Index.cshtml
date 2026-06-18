@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Departamento>
+
+@{
+    ViewData["Title"] = "Administrar departamento";
+}
+
+<div class="ordenes-buscar-contenedor-tabla border rounded shadow p-5 table-responsive">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <a asp-action="Crear" class="btn btn-primary">Crear nuevo</a>
+    <table class="table ordenes-tabla">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>SubNombre</th>
+                <th>Estatus</th>
+                <th>FechaAlta</th>
+                <th>FechaBaja</th>
+                <th>Nomenclatura</th>
+
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var departamento in Model)
+            {
+                <tr>
+                    <td>@departamento.Nombre</td>
+                    <td>@departamento.SubNombre</td>
+                    <td>@departamento.Estatus</td>
+                    <td>@departamento.FechaAlta</td>
+                    <td>@departamento.FechaBaja</td>
+                    <td>@departamento.Nomenclatura</td>
+
+                    <td>
+                        <a class="btn btn-primary" asp-action="Editar" asp-route-id="@departamento.Id">Editar</a>
+                        <a class="btn btn-danger" asp-action="Eliminar" asp-route-id="@departamento.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>

@@ -1,0 +1,66 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TallerKaizen</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TallerKaizen.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body class="vh-100">
+    <div class="align-items-center d-flex justify-content-between"  id="titulo">
+        <div class="mx-4 d-flex align-items-center gap-5">
+            <img src="~/img/logo_toyoda.png" alt="logo toyoda" id="logo_toyoda" class="img-fluid" style="max-height: 40px;"/>
+        </div>
+
+
+        @if (User.Identity.IsAuthenticated)
+        {
+            if (User.IsInRole("FV-SV-TALLER"))
+            {
+                <partial name="~/Views/OrdenAdmin/_Menu.cshtml" />
+            }
+            else if (User.IsInRole("FV-USUARIO-TALLER"))
+            {
+                <partial name="~/Views/OrdenUsuario/_Menu.cshtml" />
+            }
+            else if (User.IsInRole("FV-STAFF-TALLER"))
+            {
+                <partial name="~/Views/OrdenResponsable/_Menu.cshtml" />
+            }
+            else if (User.IsInRole("FV-ADMIN"))
+            {
+                <partial name="~/Views/SAdmin/_Menu.cshtml" />
+            }
+        }
+
+
+
+        @{
+            var username = User.Identity?.Name ?? "";
+        }
+        <div class="mx-5">
+            <i class="bi bi-person-square mx-1"></i>
+            <span id="titulo2">@username</span>
+        </div>
+    </div>
+    <div class="row min-vh-100">
+
+        <div class="container main">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
